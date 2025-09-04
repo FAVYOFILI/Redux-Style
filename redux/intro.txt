@@ -1,0 +1,118 @@
+📚 What is Redux?
+Simple definition:
+A predictable state management library for JavaScript apps, mainly used with React.
+
+Why do we need it?
+
+Avoid "prop drilling" (passing props through multiple components)
+
+Manage global state in a clean, centralized place
+
+Make state predictable and traceable
+
+🎨 Key Concepts:
+Store — single object that holds your entire app’s state
+
+Actions — plain JS objects describing what happened
+
+Reducers — functions that specify how state changes in response to actions
+
+Dispatch — sends actions to the store
+
+useSelector — to read state from the store in a component
+
+useDispatch — to send actions from a component
+
+📝 Example Idea (Live Coding / Walkthrough):
+A simple counter app.
+
+1️⃣ Install Redux & React-Redux:
+bash
+Copy
+Edit
+npm install @reduxjs/toolkit react-redux
+2️⃣ Setup the Store:
+javascript
+Copy
+Edit
+// store.js
+import { configureStore } from '@reduxjs/toolkit';
+import counterReducer from './counterSlice';
+
+export const store = configureStore({
+  reducer: {
+    counter: counterReducer,
+  },
+});
+3️⃣ Create a Slice (using Redux Toolkit)
+javascript
+Copy
+Edit
+// counterSlice.js
+import { createSlice } from '@reduxjs/toolkit';
+
+export const counterSlice = createSlice({
+  name: 'counter',
+  initialState: {
+    value: 0,
+  },
+  reducers: {
+    increment: (state) => { state.value += 1 },
+    decrement: (state) => { state.value -= 1 },
+    incrementByAmount: (state, action) => {
+      state.value += action.payload;
+    },
+  },
+});
+
+export const { increment, decrement, incrementByAmount } = counterSlice.actions;
+export default counterSlice.reducer;
+4️⃣ Provide the Store to React:
+javascript
+Copy
+Edit
+// main.jsx or index.js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import { Provider } from 'react-redux';
+import App from './App';
+import { store } from './store';
+
+ReactDOM.render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+  document.getElementById('root')
+);
+5️⃣ Use Redux in a Component:
+javascript
+Copy
+Edit
+import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { increment, decrement } from './counterSlice';
+
+function Counter() {
+  const count = useSelector((state) => state.counter.value);
+  const dispatch = useDispatch();
+
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={() => dispatch(increment())}> + </button>
+      <button onClick={() => dispatch(decrement())}> - </button>
+    </div> 
+  );
+}
+
+export default Counter;
+🔍 Recap:
+State lives in the store
+
+Actions describe what happened
+
+Reducers update the state
+
+useDispatch sends actions
+
+useSelector reads the state

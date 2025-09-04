@@ -1,0 +1,127 @@
+What is Redux? (in very simple terms)
+Imagine your app is like a school.
+
+Each class (component) has its own attendance sheet (state).
+
+But sometimes, one class needs to know what’s happening in another class.
+
+Problem:
+You start passing messages between classes (props drilling), and it gets confusing fast.
+
+Solution:
+Create one big notice board in the school hallway (Redux store).
+Any class (component) can:
+
+Read from the notice board
+
+Write on the notice board
+
+That’s what Redux does.
+It’s a central place to store and manage your data in a React app.
+
+🛠️ How does Redux work? (step-by-step)
+Let’s pretend we’re running a counter app where you can increase or decrease a number.
+
+📦 1️⃣ The Store
+The store is like a container where all your app data (state) is kept.
+
+Think of it as a bag where you keep all your items (state).
+
+📜 2️⃣ Actions
+Actions are simple messages you send to the store to tell it what you want to do.
+
+For example:
+
+“Hey store, increase the number!”
+
+“Hey store, decrease the number!”
+
+In code, it looks like:
+
+
+{ type: 'INCREMENT' }
+🔄 3️⃣ Reducers
+Reducers are the instructions for how the store should update its data when it receives an action.
+
+If the action says "INCREMENT", the reducer says, “Okay, I’ll add 1 to the current number.”
+
+
+if(action.type === 'INCREMENT') {
+  state.value += 1;
+}
+📝 4️⃣ Dispatch
+Dispatch is like dropping your message (action) into the store's suggestion box.
+The store reads it, passes it to the reducer, and updates the notice board (state).
+
+In code:
+
+
+dispatch({ type: 'INCREMENT' });
+🧑‍🏫 5️⃣ useSelector and useDispatch
+In your React component:
+
+useSelector lets you read from the notice board (store)
+
+useDispatch lets you send a message (action) to the store
+
+Simple as that.
+
+📱 Putting It All Together (Counter App Example)
+Let’s make this super simple.
+You open your phone, see a number, and two buttons:
+
+One to increase the number
+
+One to decrease it
+
+Where is the number stored?
+ In the Redux store
+
+How do you change it?
+ By clicking a button that dispatches an action
+
+How does the number update?
+ The reducer listens to the action and changes the number in the store
+
+How does the screen show the new number?
+ useSelector reads the updated number from the store and shows it
+
+🗺️ Redux Toolkit
+Normally, writing Redux is long and stressful \
+But Redux Toolkit (RTK) makes everything easy, short, and clean.
+
+Instead of doing 10 things, you can do 2 or 3.
+
+ Visual Diagram (Explain this to them)
+
+[User clicks button]
+       ↓
+[Dispatch Action]
+       ↓
+[Reducer sees action, updates state in store]
+       ↓
+[Component reads new state with useSelector]
+       ↓
+[UI updates]
+🎯 Why use Redux?
+Stop passing data through many components
+
+Keep your data in one central place
+
+Makes your app organized and easier to debug
+
+You can track every change that happens in your app
+
+User clicks button
+➡ Dispatch sends action
+➡ Reducer updates store
+➡ Component reads new value with useSelector
+➡ UI updates
+⚒ Slide 5: Why Use Redux?
+
+✔ Stop prop drilling
+✔ Keep your data in one place
+✔ Make app organized
+✔ Easy to track every change (with DevTools)
+✔ Great for large apps with many components
+
